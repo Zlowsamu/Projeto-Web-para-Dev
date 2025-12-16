@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu Portfólio</title>
+
+  <!-- ==========================
+      CSS DO PORTFÓLIO
+      ========================== -->
+  <style>
+    /* -----------------------------------------------------------
+        FONTE PRINCIPAL
+    ----------------------------------------------------------- */
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
+
+    /* -----------------------------------------------------------
+        VARIÁVEIS CSS
+    ----------------------------------------------------------- */
+    :root {
+      --header-height: 3rem;
+      /* Altura do cabeçalho */
+      --font-semi: 600;
+      /* Peso da fonte seminegrito */
+      --first-color: #4070F4;
+      /* Cor principal */
+      --second-color: #0E2431;
+      /* Cor secundária */
+      --body-font: 'Poppins', sans-serif;
+      --big-font-size: 2rem;
+      /* Tamanho grande de fonte */
+      --h2-font-size: 1.25rem;
+      /* Tamanho de fonte h2 */
+      --normal-font-size: 0.938rem;
+      /* Tamanho de fonte padrão */
+
+      /* Margens padrão */
+      --mb-1: 0.5rem;
+      --mb-2: 1rem;
+      --mb-3: 1.5rem;
+      --mb-4: 2rem;
+      --mb-5: 2.5rem;
+      --mb-6: 3rem;
+
+      /* Z-index */
+      --z-back: -10;
+      --z-normal: 1;
+      --z-tooltip: 10;
+      --z-fixed: 100;
+    }
+
+    /* Responsividade para telas maiores que 768px */
+    @media screen and (min-width: 768px) {
+      :root {
+        --big-font-size: 3.5rem;
+        --h2-font-size: 2rem;
+        --normal-font-size: 1rem;
+      }
+    }
+
+    /* ----------------------------------------
+        RESET BÁSICO
+    ---------------------------------------- */
+    *,
+    ::before,
+    ::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ----------------------------------------
+        SCROLL SNAP (tela cheia por seção)
+        + Rolagem suave
+    ---------------------------------------- */
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      scroll-behavior: smooth;
+      font-family: var(--body-font);
+      font-size: var(--normal-font-size);
+      color: var(--second-color);
+      line-height: 1.5;
+
+      /* Ativa o scroll-snap vertical */
+      scroll-snap-type: y mandatory;
+      overflow-y: scroll;
+    }
+
+    /* ----------------------------------------
+        LINKS, LISTAS, IMAGENS
+    ---------------------------------------- */
+    a {
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* ----------------------------------------
+        CABEÇALHO (HEADER) E MENU
+    ---------------------------------------- */
+    .l-header {
+      width: 100%;
+      height: var(--header-height);
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: var(--z-fixed);
+      background-color: #fff;
+      box-shadow: 0 1px 4px rgba(146, 161, 176, 0.15);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .nav {
+      width: 90%;
+      height: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: var(--font-semi);
+    }
+
+    /* LOGO + NOME no cabeçalho */
+    .nav__logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      /* Espaço entre a imagem e o nome */
+    }
+
+    .nav__logo-img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .nav__logo-text {
+      color: var(--second-color);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .nav__menu {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      transition: 0.5s;
+    }
+
+    .nav__list {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav__link {
+      position: relative;
+      color: var(--second-color);
+      font-weight: var(--font-semi);
+    }
+
+    .nav__link:hover::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 0.18rem;
+      left: 0;
+      bottom: -4px;
+      background-color: var(--first-color);
+    }
+
+    .nav__toggle {
+      color: var(--second-color);
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: none;
+      /* Oculto em telas grandes */
+    }
+
+    /* =======================
+        MENU MOBILE: Drawer lateral
+        ======================= */
+
+    /* Esconde o toggle em telas grandes */
+    .nav__toggle {
+      display: none;
+    }
+
+    /* Estado padrão do menu (telas grandes) */
+    .nav__menu {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      transition: right 0.3s ease;
+    }
+
+    /* Quando chegar em telas pequenas */
+    @media screen and (max-width: 768px) {
+
+      /* Mostra o ícone de hambúrguer */
+      .nav__toggle {
+        display: block;
+      }
+
+      /* Transforma o menu em drawer lateral */
+      .nav__menu {
+        position: fixed;
+        top: var(--header-height);
+        right: -100%;
+        /* escondido inicialmente */
+        width: 70%;
+        /* largura do drawer */
+        height: 100vh;
+        background: var(--second-color);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: var(--z-fixed);
+      }
+
+      /* Quando o JS adicionar a classe .show, o drawer aparece */
+      .nav__menu.show {
+        right: 0;
+      }
+
+      /* Lista em coluna */
+      .nav__list {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      /* Links brancos e maiores */
+      .nav__link {
+        color: #fff;
+        font-size: 1.2rem;
+      }
+    }
+
+    /* BARRINHA EMBAIXO DA SEÇÃO ATIVA NO MENU */
+    .nav__link.active {
+      color: var(--first-color);
+    }
+
+    .nav__link.active::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 0.18rem;
+      left: 0;
+      bottom: -4px;
+      background-color: var(--first-color);
+    }
+
+    /* ----------------------------------------
+        SEÇÃO (TELA CHEIA)
+    ---------------------------------------- */
+    .section {
+      scroll-snap-align: start;
+      min-height: 100vh;
+      width: 100%;
+      padding-top: 5rem;
+      /* abaixo do header fixo */
+      padding-bottom: 3rem;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section__container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      position: relative;
+      font-size: var(--h2-font-size);
+      color: var(--first-color);
+      margin-top: var(--mb-2);
+      margin-bottom: var(--mb-4);
+      text-align: center;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      width: 80px;
+      height: 0.2rem;
+      left: 0;
+      right: 0;
+      margin: auto;
+      top: 3rem;
+      background-color: var(--first-color);
+    }
+
+    /* ----------------------------------------
+        HOME
+    ---------------------------------------- */
+    .home__content {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .home__content {
+        flex-direction: row;
+      }
+    }
+
+    .home__data {
+      flex: 1 1 300px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .home__data {
+        text-align: left;
+        align-items: flex-start;
+      }
+    }
+
+    .home__title {
+      font-size: var(--big-font-size);
+      margin-bottom: var(--mb-5);
+      line-height: 1.2;
+    }
+
+    .home__title-color {
+      color: var(--first-color);
+    }
+
+    .home__social {
+      display: flex;
+      gap: 1rem;
+      margin-top: var(--mb-2);
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .home__social {
+        justify-content: flex-start;
+      }
+    }
+
+    .home__social-icon {
+      font-size: 1.5rem;
+      color: var(--second-color);
+      transition: 0.2s;
+    }
+
+    .home__social-icon:hover {
+      color: var(--first-color);
+    }
+
+    .home__img {
+      flex: 1 1 300px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .home__img img {
+      width: 320px;
+      height: 320px;
+      border-radius: 0;
+      object-fit: cover;
+      background-color: #fff;
+      border: none;
+    }
+
+    .button {
+      display: inline-block;
+      background-color: var(--first-color);
+      color: #fff;
+      padding: 0.75rem 2.5rem;
+      border-radius: 0.5rem;
+      font-weight: var(--font-semi);
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ----------------------------------------
+        ABOUT
+    ---------------------------------------- */
+    .about__container {
+      display: grid;
+      grid-template-columns: 1fr;
+      row-gap: 2rem;
+      text-align: center;
+    }
+
+    @media screen and (min-width:768px) {
+      .about__container {
+        grid-template-columns: repeat(2, 1fr);
+        align-items: center;
+        text-align: left;
+      }
+    }
+
+    .about__img img {
+      width: 320px;
+      height: 320px;
+      border-radius: 0;
+      object-fit: cover;
+      margin: 0 auto;
+      background-color: #fff;
+      border: none;
+    }
+
+    .about__subtitle {
+      margin-bottom: var(--mb-2);
+    }
+
+    .about__text {
+      margin-bottom: var(--mb-4);
+    }
+
+    /* ----------------------------------------
+        SKILLS
+    ---------------------------------------- */
+    .skills__container {
+      display: grid;
+      grid-template-columns: 1fr;
+      row-gap: 2rem;
+    }
+
+    @media screen and (min-width:768px) {
+      .skills__container {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 2rem;
+      }
+    }
+
+    .skills__subtitle {
+      margin-bottom: var(--mb-2);
+    }
+
+    .skills__text {
+      margin-bottom: var(--mb-4);
+    }
+
+    .skills__data {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      font-weight: var(--font-semi);
+      padding: 0.5rem 1rem;
+      margin-bottom: var(--mb-4);
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 25px rgba(14, 36, 49, 0.15);
+      overflow: hidden;
+    }
+
+    .skills__icon {
+      font-size: 2rem;
+      margin-right: var(--mb-2);
+      color: var(--first-color);
+    }
+
+    .skills__bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      background-color: var(--first-color);
+      height: 0.25rem;
+      border-radius: 0.5rem;
+      z-index: var(--z-back);
+      width: 0;
+      transition: width 0.5s ease;
+    }
+
+    .skills__img {
+      width: 320px;
+      height: 320px;
+      margin: 0 auto;
+      display: block;
+      background-color: #fff;
+      border: none;
+      object-fit: contain;
+    }
+
+    /* ----------------------------------------
+        WORK (PROJETOS) - ESTILO ATUALIZADO
+    ---------------------------------------- */
+    .work__container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media screen and (min-width: 768px) {
+      .work__container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .work__card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 25px rgba(14, 36, 49, 0.15);
+      transition: transform 0.3s ease;
+    }
+
+    .work__card:hover {
+      transform: translateY(-5px);
+    }
+
+    .carousel {
+      width: 100%;
+      aspect-ratio: 16/10;
+      background-color: #f0f0f0;
+    }
+
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.5s ease;
+    }
+
+    .carousel-track img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .work__overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .work__card:hover .work__overlay {
+      opacity: 1;
+    }
+
+    .work__title {
+      font-size: 1.25rem;
+      margin-bottom: var(--mb-2);
+      font-weight: var(--font-semi);
+    }
+
+    .work__button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      background-color: var(--first-color);
+      color: #fff;
+      border-radius: 0.5rem;
+      font-weight: var(--font-semi);
+      transition: background-color 0.3s;
+    }
+
+    .work__button:hover {
+      background-color: #2D5AD4;
+    }
+
+    /* ----------------------------------------
+        CONTACT
+    ---------------------------------------- */
+    .contact__container {
+      display: grid;
+      grid-template-columns: 1fr;
+      row-gap: 2rem;
+      justify-items: center;
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact__form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact__input {
+      width: 100%;
+      font-size: var(--normal-font-size);
+      font-weight: var(--font-semi);
+      padding: 1rem;
+      border-radius: 0.5rem;
+      border: 1.5px solid var(--second-color);
+      outline: none;
+      margin-bottom: var(--mb-4);
+    }
+
+    .contact__button {
+      border: none;
+      outline: none;
+      font-size: var(--normal-font-size);
+      cursor: pointer;
+      margin-left: auto;
+      background-color: var(--first-color);
+      color: #fff;
+      padding: 0.75rem 2.5rem;
+      border-radius: 0.5rem;
+      font-weight: var(--font-semi);
+      transition: 0.3s;
+    }
+
+    .contact__button:hover {
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ----------------------------------------
+        FOOTER
+    ---------------------------------------- */
+    .footer {
+      background-color: var(--second-color);
+      color: #fff;
+      text-align: center;
+      font-weight: var(--font-semi);
+      padding: 2rem 1rem;
+    }
+
+    .footer__title {
+      font-size: 2rem;
+      margin-bottom: var(--mb-4);
+    }
+
+    .footer__social {
+      margin-bottom: var(--mb-4);
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .footer__icon {
+      font-size: 1.5rem;
+      color: #fff;
+      transition: 0.2s;
+    }
+
+    .footer__icon:hover {
+      color: var(--first-color);
+    }
+  </style>
+
+  <!-- Boxicons (Ícones) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css" />
+
+  <!-- SCRIPT DO EMAILJS -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+  </script>
+</head>
+
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="l-header">
+    <nav class="nav">
+      <!-- LOGO + NOME NO CABEÇALHO -->
+      <div class="nav__logo-container">
+        <!-- Ajuste para o caminho do seu logo real (50x50px) -->
+        <img src="imagens/logo.png" alt="Meu Logo" class="nav__logo-img" width="50" height="50">
+        <span class="nav__logo-text">Samuel damasceno</span>
+      </div>
+
+      <!-- Substitua apenas este bloco <ul> … </ul> -->
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__list">
+          <li><a href="#home" class="nav__link">Home</a></li>
+          <li><a href="#about" class="nav__link">Sobre</a></li>
+          <li><a href="#skills" class="nav__link">Habilidades</a></li>
+          <li><a href="#work" class="nav__link">Projetos</a></li>
+          <li><a href="#contact" class="nav__link">Contato</a></li>
+          <!-- NOVO ITEM – abre loja.html em nova guia/aba -->
+          <li><a href="https://www.arcelinocavalcante.dev/site-devarc/" class="nav__link">STARTUP</a></li>
+        </ul>
+      </div>
+
+      <!-- ÍCONE HAMBURGUER (MOBILE) -->
+      <div class="nav__toggle" id="nav-toggle">
+        <i class="bx bx-menu"></i>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="l-main">
+    <!-- ===== HOME ===== -->
+    <section class="home section" id="home">
+      <div class="section__container">
+        <div class="home__content">
+          <!-- Texto -->
+          <div class="home__data">
+            <h1 class="home__title">
+              Olá,<br>
+              Eu sou <span class="home__title-color">Samuel damasceno</span><br>
+              Desenvolvedor Web
+            </h1>
+            <a href="#contact" class="button">Diga-me o que precisa</a>
+
+            <div class="home__social">
+              <!-- Substituímos Facebook por WhatsApp -->
+              <a href="#" class="home__social-icon">
+                <i class="bx bxl-whatsapp"></i>
+              </a>
+              <a href="#" class="home__social-icon">
+                <i class="bx bxl-instagram"></i>
+              </a>
+              <a href="#" class="home__social-icon">
+                <i class="bx bxl-github"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Imagem quadrada -->
+          <div class="home__img">
+            <img src="imagens/home-foto.jpg" alt="Minha foto">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about section" id="about">
+      <div class="section__container">
+        <h2 class="section-title">Sobre Mim</h2>
+        <div class="about__container">
+          <div class="about__img">
+            <img src="imagens/about-foto.jpg" alt="Sobre mim">
+          </div>
+          <div>
+            <h2 class="about__subtitle">Eu sou Samuel damasceno</h2>
+            <p class="about__text">
+              Desenvolvedor em constante evolução, com experiência em HTML, CSS, JavaScript, Python e React Native.
+              Domino Git e GitHub e estou sempre estudando e desenvolvendo projetos práticos.
+              Busco oportunidades para colaborar com soluções criativas e eficientes que gerem impacto real.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section class="skills section" id="skills">
+      <div class="section__container">
+        <h2 class="section-title">Habilidades</h2>
+
+        <div class="skills__container">
+          <div>
+            <h2 class="skills__subtitle">Minhas Competências</h2>
+            <p class="skills__text">
+              Estudando e praticando, desenvolvi habilidades em diversas áreas...
+            </p>
+
+            <div class="skills__data">
+              <div class="skills__names">
+                <i class="bx bxl-html5 skills__icon"></i>
+                <span class="skills__name">HTML5</span>
+              </div>
+              <div class="skills__bar" data-percentage="90%"></div>
+              <div><span class="skills__percentage">90%</span></div>
+            </div>
+
+            <div class="skills__data">
+              <div class="skills__names">
+                <i class="bx bxl-css3 skills__icon"></i>
+                <span class="skills__name">CSS3</span>
+              </div>
+              <div class="skills__bar" data-percentage="80%"></div>
+              <div><span class="skills__percentage">80%</span></div>
+            </div>
+
+            <div class="skills__data">
+              <div class="skills__names">
+                <i class="bx bxl-javascript skills__icon"></i>
+                <span class="skills__name">JavaScript</span>
+              </div>
+              <div class="skills__bar" data-percentage="70%"></div>
+              <div><span class="skills__percentage">70%</span></div>
+            </div>
+
+            <div class="skills__data">
+              <div class="skills__names">
+                <i class="bx bxs-paint skills__icon"></i>
+                <span class="skills__name">UX/UI</span>
+              </div>
+              <div class="skills__bar" data-percentage="75%"></div>
+              <div><span class="skills__percentage">75%</span></div>
+            </div>
+
+            <div class="skills__data">
+              <div class="skills__names">
+                <i class="bx bxs-paint skills__icon"></i>
+                <span class="skills__name">GIT/GITHUB</span>
+              </div>
+              <div class="skills__bar" data-percentage="90%"></div>
+              <div><span class="skills__percentage">75%</span></div>
+            </div>
+          </div>
+
+          <div>
+            <img class="skills__img" src="imagens/skills-foto.png" alt="Minhas Skills">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WORK (PROJETOS) ===== -->
+    <section class="work section" id="work">
+      <div class="section__container">
+        <h2 class="section-title">Portfólio</h2>
+
+        <div class="work__container">
+          <!-- PROJETO 1 -->
+          <div class="work__card">
+            <div class="carousel">
+              <div class="carousel-track">
+                <img src="imagens_projeto/projeto1-1.png" alt="Projeto 1 Imagem 1">
+                <img src="imagens_projeto/projeto1-2.png" alt="Projeto 1 Imagem 2">
+                <img src="imagens_projeto/projeto1-3.png" alt="Projeto 1 Imagem 3">
+              </div>
+            </div>
+            <div class="work__overlay">
+              <h3 class="work__title">Gestão Escolar</h3>
+              <a href="#" class="work__button">
+                Ver projeto <i class='bx bx-right-arrow-alt'></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- PROJETO 2 -->
+          <div class="work__card">
+            <div class="carousel">
+              <div class="carousel-track">
+                <img src="imagens_projeto/projeto2-1.png" alt="Projeto 2 Imagem 1">
+                <img src="imagens_projeto/projeto2-2.png" alt="Projeto 2 Imagem 2">
+                <img src="imagens_projeto/projeto2-3.png" alt="Projeto 2 Imagem 3">
+              </div>
+            </div>
+            <div class="work__overlay">
+              <h3 class="work__title">Loja Online</h3>
+              <a href="#" class="work__button">
+                Ver projeto <i class='bx bx-right-arrow-alt'></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- PROJETO 3 -->
+          <div class="work__card">
+            <div class="carousel">
+              <div class="carousel-track">
+                <img src="imagens_projeto/projeto3-1.png" alt="Projeto 3 Imagem 1">
+                <img src="imagens_projeto/projeto3-2.png" alt="Projeto 3 Imagem 2">
+                <img src="imagens_projeto/projeto3-3.png" alt="Projeto 3 Imagem 3">
+              </div>
+            </div>
+            <div class="work__overlay">
+              <h3 class="work__title">Projeto 3</h3>
+              <a href="#" class="work__button">
+                Ver projeto <i class='bx bx-right-arrow-alt'></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- PROJETO 4 -->
+          <div class="work__card">
+            <div class="carousel">
+              <div class="carousel-track">
+                <img src="imagens_projeto/projeto4-1.png" alt="Projeto 4 Imagem 1">
+                <img src="imagens_projeto/projeto4-2.png" alt="Projeto 4 Imagem 2">
+                <img src="imagens_projeto/projeto4-3.png" alt="Projeto 4 Imagem 3">
+              </div>
+            </div>
+            <div class="work__overlay">
+              <h3 class="work__title">Projeto 4</h3>
+              <a href="#" class="work__button">
+                Ver projeto <i class='bx bx-right-arrow-alt'></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact section" id="contact">
+      <div class="section__container">
+        <h2 class="section-title">Contato</h2>
+        <div class="contact__container">
+          <form id="contactForm" class="contact__form">
+            <!-- MUDANÇA: Adicionado o atributo 'name' para cada campo -->
+            <input type="text" id="contactName" name="contactName" placeholder="Nome" class="contact__input" required>
+            <input type="email" id="contactEmail" name="contactEmail" placeholder="Email" class="contact__input"
+              required>
+            <textarea id="contactMessage" name="contactMessage" rows="6" placeholder="Sua mensagem..."
+              class="contact__input" required></textarea>
+            <button type="submit" class="contact__button">Enviar</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p class="footer__title">Samuel damasceno Cordeiro</p>
+    <div class="footer__social">
+      <!-- Substituímos Facebook por WhatsApp -->
+      <a href="#" class="footer__icon"><i class="bx bxl-whatsapp"></i></a>
+      <a href="#" class="footer__icon"><i class="bx bxl-instagram"></i></a>
+      <a href="#" class="footer__icon"><i class="bx bxl-twitter"></i></a>
+    </div>
+    <p>
+      &copy; <span id="getYear"></span> - Todos os direitos reservados.
+    </p>
+  </footer>
+
+  <!-- ==========================
+      SCRIPTS
+      ========================== -->
+  <script>
+    // =======================
+    // 1) ATUALIZA O ANO NO FOOTER
+    // =======================
+    const yearSpan = document.getElementById('getYear');
+    if (yearSpan) {
+      yearSpan.textContent = new Date().getFullYear();
+    }
+
+    // =======================
+    // 2) MENU MOBILE: Mostra/esconde
+    // =======================
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-menu');
+    if (navToggle && navMenu) {
+      navToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('show');
+      });
+    }
+
+
+    // =======================
+    // Fecha o menu ao clicar em um link (mobile)
+    // =======================
+    const navLinks = document.querySelectorAll('.nav__link');
+    function linkAction() {
+      const navMenu = document.getElementById('nav-menu')
+      // When we click on each nav__link, we remove the show-menu class
+      navMenu.classList.remove('show')
+    }
+    navLinks.forEach(n => n.addEventListener('click', linkAction));
+
+
+    // =======================
+    // 3) ANIMAÇÃO DAS SKILLS (Intersection Observer)
+    // =======================
+    const skillBars = document.querySelectorAll('.skills__bar');
+    const skillsObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const bar = entry.target;
+          const finalWidth = bar.getAttribute('data-percentage');
+          bar.style.width = finalWidth;
+          observer.unobserve(bar);
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+    skillBars.forEach(bar => {
+      skillsObserver.observe(bar);
+    });
+
+    // =======================
+    // 4) ENVIO DE FORMULÁRIO COM EMAILJS
+    // =======================
+    const contactForm = document.getElementById('contactForm');
+    const contactButton = document.querySelector('.contact__button');
+
+    const sendEmail = (e) => {
+      e.preventDefault();
+
+      // Cole aqui os seus IDs do EmailJS
+      const serviceID = 'service_0661znt';
+      const templateID = 'template_b5k6hf1';
+      const publicKey = 'dpvLeJyb3lBrGskjh';
+
+      // Inicializa o EmailJS com sua Public Key
+      emailjs.init(publicKey);
+
+      // Altera o texto do botão para indicar o envio
+      contactButton.textContent = 'Enviando...';
+      contactButton.disabled = true;
+
+      emailjs.sendForm(serviceID, templateID, '#contactForm')
+        .then(() => {
+          contactButton.textContent = 'Enviado!';
+          // Limpa o formulário após 3 segundos
+          setTimeout(() => {
+            contactForm.reset();
+            contactButton.textContent = 'Enviar';
+            contactButton.disabled = false;
+          }, 3000);
+        }, (err) => {
+          alert('Ocorreu um erro: ' + JSON.stringify(err));
+          contactButton.textContent = 'Erro :(';
+          // Reativa o botão para nova tentativa
+          setTimeout(() => {
+            contactButton.textContent = 'Enviar';
+            contactButton.disabled = false;
+          }, 3000);
+        });
+    };
+
+    contactForm.addEventListener('submit', sendEmail);
+
+
+    // =======================
+    // 5) BARRINHA NO MENU (Scroll Spy)
+    // =======================
+    const sections = document.querySelectorAll('section[id]');
+    function scrollActive() {
+      const scrollY = window.pageYOffset;
+
+      sections.forEach(current => {
+        const sectionHeight = current.offsetHeight;
+        const sectionTop = current.offsetTop - 50;
+        const sectionId = current.getAttribute('id');
+
+        const link = document.querySelector('.nav__menu a[href*=' + sectionId + ']');
+        if (link) {
+          if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        }
+      });
+    }
+    window.addEventListener('scroll', scrollActive);
+
+    // =======================
+    // 6) CARROSSEL AUTOMÁTICO
+    // =======================
+    const allCarousels = document.querySelectorAll('.carousel');
+    allCarousels.forEach(carousel => {
+      const track = carousel.querySelector('.carousel-track');
+      const slides = track.querySelectorAll('img');
+      let currentIndex = 0;
+      const totalSlides = slides.length;
+
+      if (slides.length > 1) {
+        setInterval(() => {
+          currentIndex++;
+          if (currentIndex >= totalSlides) {
+            currentIndex = 0;
+          }
+          track.style.transform = `translateX(${-100 * currentIndex}%)`;
+        }, 3000);
+      }
+    });
+  </script>
+</body>
+
+</html>
